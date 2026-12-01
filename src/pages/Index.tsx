@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { TopBar } from "@/components/TopBar";
+import CodeRainBackground from "@/components/CodeRainBackground";
 import { CaseStudies } from "@/components/CaseStudies";
 import { ContactForm } from "@/components/ContactForm";
 import { PortraitPlate } from "@/components/PortraitPlate";
@@ -263,10 +264,12 @@ const Index = () => {
       <div id="top" className="bg-paper text-ink min-h-dvh font-sans-body w-full overflow-x-hidden relative flex flex-col justify-between">
         <TopBar isComingSoon={true} />
 
-        <main id="main-content" className="w-full flex-grow py-12 sm:py-16 lg:py-20 px-6 lg:px-10">
-          <div ref={mainContainerRef} className="max-w-[920px] w-full mx-auto">
-            {/* PERSONAL INTRODUCTION / HERO */}
-            <section aria-labelledby="profile-heading" className="mb-14 sm:mb-16">
+        <main id="main-content" className="w-full flex-grow py-12 sm:py-16 lg:py-20">
+          <div ref={mainContainerRef} className="w-full">
+            <div className="px-6 lg:px-10">
+              <div className="max-w-[920px] w-full mx-auto">
+                {/* PERSONAL INTRODUCTION / HERO */}
+                <section aria-labelledby="profile-heading" className="mb-14 sm:mb-16">
               <div className="hero-profile-grid hero-rise grid grid-cols-1 md:grid-cols-[200px_1fr] lg:grid-cols-[224px_1fr] gap-8 lg:gap-12 items-start">
                 {/* Portrait (Polaroid frame) */}
                 <div
@@ -411,104 +414,119 @@ const Index = () => {
                 </div>
               </div>
             </section>
+              </div>
+            </div>
 
             {/* PROFESSIONAL EXPERIENCE */}
             <section
               aria-labelledby="experience-heading"
-              className="reveal-section mb-14 sm:mb-16 pt-12 sm:pt-14 border-t rule"
+              className="reveal-section relative isolate overflow-hidden w-full mb-14 sm:mb-16 pt-12 sm:pt-14 pb-20 sm:pb-24 border-t rule"
             >
-              <h2
-                id="experience-heading"
-                style={{ "--stagger": 0 } as CSSProperties}
-                className="reveal-child font-serif-display font-bold text-xl sm:text-2xl text-accent-text tracking-[-0.02em] leading-tight mb-7 sm:mb-8"
-              >
-                {t("Professional Experience", "職務経験")}
-              </h2>
+              <CodeRainBackground
+                background="transparent"
+                className="bg-paper-dark"
+                pauseLabel={t("Pause animation", "アニメーションを停止")}
+                playLabel={t("Play animation", "アニメーションを再生")}
+                controlsClassName="max-w-[920px] w-full mx-auto"
+              />
+              <div className="relative z-10 px-6 lg:px-10">
+                <div className="max-w-[920px] w-full mx-auto">
+                  <h2
+                    id="experience-heading"
+                    style={{ "--stagger": 0 } as CSSProperties}
+                    className="reveal-child font-serif-display font-bold text-xl sm:text-2xl text-accent-text tracking-[-0.02em] leading-tight mb-7 sm:mb-8"
+                  >
+                    {t("Professional Experience", "職務経験")}
+                  </h2>
 
-              <ol
-                style={{ "--stagger": 1 } as CSSProperties}
-                className="reveal-child exp-list relative border-l-2 border-accent-brand/50 pl-4 sm:pl-5 divide-y divide-ink/10"
-              >
-                {experienceItems.map((item, idx) => {
-                  const totalChars = item.titleChunks.reduce(
-                    (acc, chunk) => acc + (/^\s+$/.test(chunk) ? 1 : Array.from(chunk).length),
-                    0
-                  );
-                  const stepMs = Math.max(10, Math.min(18, Math.round(380 / Math.max(totalChars, 1))));
-                  let runningOffset = 0;
-                  const chunkOffsets = item.titleChunks.map((chunk) => {
-                    const start = runningOffset;
-                    runningOffset += /^\s+$/.test(chunk) ? 1 : Array.from(chunk).length;
-                    return start;
-                  });
-                  return (
-                    <li
-                      key={item.num}
-                      ref={(el) => {
-                        expItemRefs.current[idx] = el;
-                      }}
-                      data-active={activeExpIdx === idx ? "true" : "false"}
-                      className={`exp-item group pl-3 pr-3 sm:pl-4 sm:pr-4 ${idx === 0 ? "pt-3 pb-7 sm:pb-8" : idx === experienceItems.length - 1 ? "pt-7 sm:pt-8 pb-3" : "py-7 sm:py-8"}`}
-                    >
-                      <span
-                        aria-hidden="true"
-                        className="exp-rule-indicator -left-[18px] sm:-left-[22px]"
-                      />
-                      <h3 className="font-serif-display font-bold text-lg sm:text-xl leading-[1.4] tracking-[-0.015em]">
-                        <span className="exp-num mr-2">
-                          {item.num} –
-                        </span>
-                        <span>
-                          <span className="sr-only">{item.title}</span>
-                          <span aria-hidden="true">
-                            {item.titleChunks.map((chunk, chunkIdx) => {
-                              if (/^\s+$/.test(chunk)) {
-                                return <span key={chunkIdx}>{chunk}</span>;
-                              }
-                              const startOffset = chunkOffsets[chunkIdx];
-                              return (
-                                <span key={chunkIdx}>
-                                  {chunkIdx > 0 && lang === "JP" && <wbr />}
-                                  <span className="inline-block whitespace-nowrap">
-                                    {Array.from(chunk).map((char, localIdx) => (
-                                      <span
-                                        key={localIdx}
-                                        className="exp-char"
-                                        style={
-                                          prefersReducedMotion
-                                            ? undefined
-                                            : { transitionDelay: `${(startOffset + localIdx) * stepMs}ms` }
-                                        }
-                                      >
-                                        {char}
+                  <ol
+                    style={{ "--stagger": 1 } as CSSProperties}
+                    className="reveal-child exp-list relative border-l-2 border-accent-brand/50 pl-4 sm:pl-5 space-y-px"
+                  >
+                    {experienceItems.map((item, idx) => {
+                      const totalChars = item.titleChunks.reduce(
+                        (acc, chunk) => acc + (/^\s+$/.test(chunk) ? 1 : Array.from(chunk).length),
+                        0
+                      );
+                      const stepMs = Math.max(10, Math.min(18, Math.round(380 / Math.max(totalChars, 1))));
+                      let runningOffset = 0;
+                      const chunkOffsets = item.titleChunks.map((chunk) => {
+                        const start = runningOffset;
+                        runningOffset += /^\s+$/.test(chunk) ? 1 : Array.from(chunk).length;
+                        return start;
+                      });
+                      return (
+                        <li
+                          key={item.num}
+                          ref={(el) => {
+                            expItemRefs.current[idx] = el;
+                          }}
+                          data-active={activeExpIdx === idx ? "true" : "false"}
+                          className="exp-item group p-4 sm:p-6"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className="exp-rule-indicator -left-[18px] sm:-left-[22px]"
+                          />
+                          <h3 className="font-serif-display font-bold text-lg sm:text-xl leading-[1.4] tracking-[-0.015em]">
+                            <span className="exp-num mr-2">
+                              {item.num} –
+                            </span>
+                            <span>
+                              <span className="sr-only">{item.title}</span>
+                              <span aria-hidden="true">
+                                {item.titleChunks.map((chunk, chunkIdx) => {
+                                  if (/^\s+$/.test(chunk)) {
+                                    return <span key={chunkIdx}>{chunk}</span>;
+                                  }
+                                  const startOffset = chunkOffsets[chunkIdx];
+                                  return (
+                                    <span key={chunkIdx}>
+                                      {chunkIdx > 0 && lang === "JP" && <wbr />}
+                                      <span className="inline-block whitespace-nowrap">
+                                        {Array.from(chunk).map((char, localIdx) => (
+                                          <span
+                                            key={localIdx}
+                                            className="exp-char"
+                                            style={
+                                              prefersReducedMotion
+                                                ? undefined
+                                                : { transitionDelay: `${(startOffset + localIdx) * stepMs}ms` }
+                                            }
+                                          >
+                                            {char}
+                                          </span>
+                                        ))}
                                       </span>
-                                    ))}
-                                  </span>
-                                </span>
-                              );
-                            })}
-                          </span>
-                        </span>
-                      </h3>
-                      <p className="font-mono text-xs sm:text-[13px] text-ink-muted mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                        <span>{item.duration}</span>
-                        <span aria-hidden="true" className="text-ink/30">/</span>
-                        <span>{item.company}</span>
-                      </p>
-                      <p className="text-ink/85 text-[15.5px] sm:text-base leading-[1.7] mt-2.5 text-pretty [word-break:auto-phrase]">
-                        {item.description}
-                      </p>
-                    </li>
-                  );
-                })}
-              </ol>
+                                    </span>
+                                  );
+                                })}
+                              </span>
+                            </span>
+                          </h3>
+                          <p className="font-mono text-xs sm:text-[13px] text-ink/80 mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                            <span>{item.duration}</span>
+                            <span aria-hidden="true" className="text-ink/40">/</span>
+                            <span>{item.company}</span>
+                          </p>
+                          <p className="text-ink/85 text-[15.5px] sm:text-base leading-[1.7] mt-2.5 text-pretty [word-break:auto-phrase]">
+                            {item.description}
+                          </p>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                </div>
+              </div>
             </section>
 
-            {/* SPECIALIZATIONS */}
-            <section
-              aria-labelledby="specializations-heading"
-              className="reveal-section mb-14 sm:mb-16 pt-12 sm:pt-14 border-t rule"
-            >
+            <div className="px-6 lg:px-10">
+              <div className="max-w-[920px] w-full mx-auto">
+                {/* SPECIALIZATIONS */}
+                <section
+                  aria-labelledby="specializations-heading"
+                  className="reveal-section mb-14 sm:mb-16 pt-12 sm:pt-14 border-t rule"
+                >
               <h2
                 id="specializations-heading"
                 style={{ "--stagger": 0 } as CSSProperties}
@@ -614,6 +632,8 @@ const Index = () => {
                 <ContactForm />
               </div>
             </section>
+              </div>
+            </div>
           </div>
         </main>
 
