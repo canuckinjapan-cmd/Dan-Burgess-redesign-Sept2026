@@ -91,6 +91,22 @@
   background-size: 420px 420px;
 }
 
+.bg-paper-dark {
+  background-color: #161411;
+}
+
+.bg-paper-dark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-color: #F7F3EC;
+  background-image: url("./assets/paper-texture.webp");
+  background-repeat: repeat;
+  background-size: 420px 420px;
+  filter: invert(0.92) hue-rotate(180deg);
+}
+
 /* Distinct, soft off-white text shadow for crisp legibility over moving 3D globe elements */
 .hero-support-text {
   text-shadow: 
@@ -453,13 +469,14 @@
 .exp-item {
   position: relative;
   border-radius: 2px;
+  background-color: rgba(255, 255, 255, 0.72);
   transition:
     background-color var(--motion-fast) var(--ease),
     box-shadow var(--motion-fast) var(--ease);
 }
 
 .exp-num {
-  color: hsl(var(--accent-text));
+  color: #8B2B05;
   transition: color var(--motion-fast) var(--ease);
 }
 
@@ -484,7 +501,7 @@
 @media (hover: hover) {
   .exp-item:hover,
   .exp-item:focus-within {
-    background-color: rgba(255, 255, 255, 0.72);
+    background-color: #ffffff;
     box-shadow: 0 8px 24px -14px rgba(20, 22, 26, 0.14);
   }
 
@@ -506,6 +523,10 @@
 
   .exp-item .exp-num {
     color: hsl(var(--ink));
+  }
+
+  .exp-item[data-active="true"] {
+    background-color: #ffffff;
   }
 
   .exp-item[data-active="true"] .exp-num {
